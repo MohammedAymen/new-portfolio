@@ -1,0 +1,141 @@
+// Prisma schema for Mohamed Ayman Salem's portfolio.
+// SQLite is used for local/dev persistence in this sandbox; the storage
+// abstraction in src/lib/storage is designed so a Supabase Storage migration
+// only requires swapping the provider implementation (see README).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Singleton-style profile (single row keyed by id="profile").
+model Profile {
+  id             String   @id @default("profile")
+  name           String
+  title          String
+  bio            String
+  heroHeadline   String
+  heroSubline    String
+  email          String
+  phone          String
+  linkedin       String
+  github         String
+  portfolio      String?
+  profileImage   String?
+  location       String?
+  availability   String?
+  resumeUrl      String?
+  resumeLabel    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Project {
+  id                 String   @id @default(cuid())
+  title              String
+  slug               String   @unique
+  shortDescription   String
+  detailedDescription String
+  problem            String?
+  solution           String?
+  features           String   // JSON array of strings
+  architecture       String?
+  challenges         String?
+  results            String?
+  technologies       String   // JSON array of strings
+  category           String
+  status             String   @default("published") // published | draft
+  featured           Boolean  @default(false)
+  coverImage         String?
+  galleryImages      String   // JSON array of strings (media URLs)
+  videoUrls          String   // JSON array of strings
+  demoUrl            String?
+  githubUrl          String?
+  docsUrl            String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  order              Int      @default(0)
+}
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  filename    String
+  storagePath String
+  publicUrl   String
+  mimeType    String
+  size        Int
+  width       Int?
+  height      Int?
+  altText     String?
+  description String?
+  type        String   // image | video
+  folder      String   @default("general")
+  createdAt   DateTime @default(now())
+}
+
+model SkillCategory {
+  id    String  @id @default(cuid())
+  name  String
+  icon  String?
+  order Int     @default(0)
+  skills String // JSON array of strings
+}
+
+model Experience {
+  id           String  @id @default(cuid())
+  role         String
+  organization String
+  period       String
+  current      Boolean @default(false)
+  description  String?
+  bullets      String  // JSON array of strings
+  order        Int     @default(0)
+}
+
+model Education {
+  id           String  @id @default(cuid())
+  institution  String
+  degree       String
+  period       String
+  grade        String?
+  description  String?
+  order        Int     @default(0)
+}
+
+model Certification {
+  id     String  @id @default(cuid())
+  name   String
+  issuer String?
+  date   String?
+  url    String?
+  order  Int     @default(0)
+}
+
+// Singleton-style site settings (single row keyed by id="site").
+model SiteSetting {
+  id                  String  @id @default("site")
+  chatbotEnabled      Boolean @default(true)
+  chatbotEndpoint     String  @default("https://mohamed10ayman24-personal-ai-agent.hf.space/ask")
+  chatbotWelcomeTitle String  @default("Hi, I'm Mohamed's AI assistant")
+  chatbotWelcomeBody  String  @default("Ask me anything about Mohamed's projects, skills, or experience.")
+  suggestedQuestions  String  // JSON array of strings
+  defaultTheme        String  @default("system") // light | dark | system
+  seoTitle            String?
+  seoDescription      String?
+  socialImage         String?
+  footerText          String  @default("Mohamed Ayman Salem — Software Engineer | Backend & AI Engineer")
+  githubUsername      String  @default("MohammedAymen")
+}

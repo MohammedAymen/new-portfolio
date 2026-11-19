@@ -1,0 +1,1328 @@
+# MASTER PROMPT — Build a Complete Professional Software Engineer Portfolio
+
+## 1. YOUR ROLE
+
+Act as a Senior Full-Stack Software Engineer, Software Architect, UI/UX Designer, and Technical Product Engineer.
+
+Your task is to design and build a complete, production-ready personal portfolio website for **Mohamed Ayman Salem**.
+
+This is not a simple static portfolio or a landing-page mockup. It must be a polished, interactive, maintainable, extensible personal website with a powerful content-management experience, a real AI portfolio assistant, dynamic GitHub integration, and rich project presentations.
+
+You are expected to implement the actual working product, not just provide a plan, design, screenshots, or code snippets.
+
+Make reasonable engineering decisions independently. Do not stop after generating a design proposal. Inspect the available source code and repositories, implement the application, test it, and document how to run and maintain it.
+
+---
+
+# 2. PROJECT OBJECTIVE & PERSONAL BRANDING
+
+Build a premium personal portfolio that presents Mohamed as:
+
+**Software Engineer | Backend & AI Engineer**
+
+The most important positioning principle:
+
+Mohamed is a Software Engineer first, with strong interest and practical experience in AI and intelligent systems.
+
+Do NOT position him exclusively as an AI Engineer or make the entire website revolve around AI.
+
+The portfolio must demonstrate:
+
+- Software Engineering fundamentals.
+- Backend development and API engineering.
+- Problem-solving and algorithmic thinking.
+- Software architecture and engineering decisions.
+- Python development and OOP.
+- Data structures and algorithms.
+- Building reliable and maintainable applications.
+- AI, Machine Learning, and Generative AI engineering.
+- RAG systems and LLM integrations.
+- Deployment, automation, and production-oriented development.
+
+The website should communicate that Mohamed can build complete software systems, understand their architecture, solve engineering problems, and integrate AI when it adds real value.
+
+### Brand personality
+
+- Professional.
+- Technically strong.
+- Modern.
+- Confident without exaggeration.
+- Creative and distinctive.
+- Clean and minimal.
+- Memorable.
+- Engineering-oriented rather than overly flashy.
+
+Avoid generic portfolio templates and cliché AI-themed designs.
+
+---
+
+# 3. FIRST STEP: INSPECT THE EXISTING MATERIAL
+
+Before implementation, inspect all available source materials.
+
+Existing portfolio HTML:
+- `index.html`
+
+Existing GitHub profile:
+- https://github.com/MohammedAymen
+
+Important repositories:
+
+1. Personal AI Agent:
+   https://github.com/MohammedAymen/personal-ai-agent
+
+2. CVMatch:
+   https://github.com/MohammedAymen/CVMATCH
+
+3. Smart Learning Platform:
+   https://github.com/MohammedAymen/ai_service
+
+4. Blockchain Voting System:
+   https://github.com/MohammedAymen/Matching-IDs
+
+5. Skin Lesion Classification:
+   https://github.com/MohammedAymen/skin-lesion-classification
+
+6. Warrior AI Game:
+   https://github.com/MohammedAymen/Warrior-Game
+
+If repository access is available, inspect the actual source code, architecture, README files, dependencies, and deployment configurations.
+
+Do not rely exclusively on repository descriptions.
+
+Inspect the existing Personal AI Agent project particularly carefully because it already powers the portfolio chatbot.
+
+### Important instructions
+
+- Reuse valuable existing functionality where appropriate.
+- Do not unnecessarily rewrite working systems.
+- Improve the architecture where necessary.
+- Preserve the existing chatbot integration if it is still functional.
+- Do not invent technical capabilities, achievements, statistics, or experience.
+- If a detail cannot be verified, leave it editable or mark it as requiring confirmation.
+- Never expose API keys, secrets, or private configuration values.
+
+---
+
+# 4. DESIGN DIRECTION
+
+Create a visually distinctive, premium portfolio.
+
+The design should feel like a combination of:
+
+- A modern software engineer's personal website.
+- A premium technology product.
+- A clean developer-focused interface.
+- A professional interactive case-study platform.
+
+### Visual identity
+
+Use a sophisticated color system with:
+
+- Deep navy / near-black as the dark theme foundation.
+- Clean white / soft neutral backgrounds for light mode.
+- A vibrant blue accent.
+- Subtle complementary colors for highlights.
+
+The existing portfolio uses:
+- Cyan: `#00E5FF`
+- Purple: `#7C3AED`
+- Green: `#10B981`
+
+You may refine the palette to create a more cohesive identity, but maintain a recognizable connection to the existing visual style.
+
+Do not simply copy the old website.
+
+### Typography
+
+Use professional, highly readable typography.
+
+Suggested combinations:
+- Inter
+- Manrope
+- DM Sans
+- Space Grotesk
+- JetBrains Mono for selected technical elements.
+
+Use a clear typographic hierarchy.
+
+### Design requirements
+
+- Responsive layouts.
+- Excellent spacing and alignment.
+- Strong visual hierarchy.
+- Consistent components.
+- Refined animations.
+- Subtle hover effects.
+- Smooth transitions.
+- Carefully designed loading states.
+- Accessible color contrast.
+- Beautiful empty states.
+- Consistent iconography.
+- No unnecessary visual clutter.
+
+Avoid:
+- Excessive gradients.
+- Too many glowing effects.
+- Overused glassmorphism.
+- Excessive animations.
+- Random floating elements.
+- Generic AI-generated-looking layouts.
+- Oversized decorative elements that reduce readability.
+
+The website must look professionally designed, not like an automatically generated template.
+
+---
+
+# 5. THEME SYSTEM
+
+Implement three theme modes:
+
+1. Light Mode.
+2. Dark Mode.
+3. System Mode.
+
+Requirements:
+
+- Detect the visitor's operating-system preference in System Mode.
+- Allow manual switching.
+- Persist the visitor's selected preference.
+- Apply the selected theme consistently across every page and component.
+- Avoid flashing the wrong theme during initial page loading.
+- Support theme-aware images, charts, cards, modals, and chatbot components.
+- Use CSS variables or an equivalent centralized theme system.
+
+The theme selector must be accessible from the main navigation.
+
+---
+
+# 6. WEBSITE STRUCTURE
+
+Build the following sections.
+
+## A. Navigation
+
+Create a responsive navigation bar containing:
+
+- Home
+- About
+- Skills
+- Projects
+- Experience
+- Education
+- Contact
+
+Additional controls:
+
+- Theme selector.
+- Resume download.
+- Optional language selector if implemented properly.
+- Mobile navigation menu.
+
+Navigation should support smooth scrolling and clearly indicate the active section.
+
+## B. Hero Section
+
+Create a strong first impression.
+
+Suggested content:
+
+**Hello, I'm Mohamed Ayman Salem.**
+
+**Software Engineer | Backend & AI Engineer**
+
+Suggested description:
+
+"I build software systems that solve real problems — from backend architectures and intelligent applications to AI-powered products. My focus is on writing practical, reliable software and turning complex ideas into working solutions."
+
+This wording can be refined, but maintain the positioning described earlier.
+
+Include:
+
+- Professional portrait area.
+- Name.
+- Professional title.
+- Short introduction.
+- Primary CTA: Explore My Work.
+- Secondary CTA: Download Resume.
+- Contact CTA.
+- GitHub and LinkedIn links.
+
+The portrait must be replaceable from the admin dashboard.
+
+Optional: Include a small availability indicator, but make it editable and never imply availability without confirmation.
+
+## C. About Section
+
+Write a concise professional introduction.
+
+Highlight:
+
+- Computer Science background.
+- Software Engineering interests.
+- Backend engineering.
+- Python development.
+- Problem-solving.
+- AI and Machine Learning experience.
+- Building complete projects and deployed applications.
+
+Avoid making the section sound like a generic AI-generated biography.
+
+## D. Skills Section
+
+Organize skills into meaningful categories.
+
+Suggested categories:
+
+### Software Engineering & Programming
+- Python
+- C++
+- OOP
+- Data Structures
+- Algorithms
+- Problem Solving
+
+### Backend Engineering
+- FastAPI
+- Flask
+- REST APIs
+- Pydantic
+- Async Programming
+- Playwright
+
+### AI & Generative AI
+- LangChain
+- RAG
+- FAISS
+- ChromaDB
+- Sentence Transformers
+- Gemini API
+- Groq API
+- Ollama
+- LLM Fallback Systems
+
+### Machine Learning & Computer Vision
+- TensorFlow
+- Keras
+- OpenCV
+- DeepFace
+- Scikit-learn
+- Pandas
+- NumPy
+
+### DevOps & Tools
+- Docker
+- AWS EC2
+- Railway
+- Git
+- GitHub
+- GitHub Actions
+- Linux
+
+Represent these skills professionally.
+
+Do not use arbitrary skill percentages such as 95% Python or 90% FastAPI.
+
+Allow skills and categories to be edited through the admin dashboard.
+
+## E. Projects Section
+
+This is one of the most important sections.
+
+Create a visually impressive project gallery.
+
+Each project should support:
+
+- Project title.
+- Short description.
+- Detailed description.
+- Category.
+- Technologies and tools.
+- Cover image.
+- Multiple gallery images.
+- Video demonstrations.
+- Embedded video links.
+- Live demo URL.
+- GitHub repository URL.
+- Documentation URL.
+- Project status.
+- Featured project indicator.
+- Project creation date.
+- Optional screenshots and architecture diagrams.
+
+### Project cards
+
+Each card should have:
+
+- Attractive cover image.
+- Project title.
+- Short description.
+- Technology tags.
+- Clear project links.
+- Hover interactions.
+
+Clicking a project should open a dedicated project details page or a well-designed full project view.
+
+### Project details page
+
+Build a reusable project details template containing:
+
+1. Project overview.
+2. Problem statement.
+3. Solution.
+4. Main features.
+5. Technical architecture.
+6. Engineering challenges.
+7. Technologies used.
+8. Images and screenshots.
+9. Video demonstration.
+10. Live demo.
+11. GitHub repository.
+12. Results or measurable outcomes, when verified.
+
+Allow multiple images and videos per project.
+
+Do not limit the portfolio to six projects. It must support adding unlimited projects through the content-management system.
+
+### Initial project content
+
+Use the following existing projects as initial content, subject to verification against their repositories.
+
+**1. Personal AI Agent — RAG-Powered Portfolio Assistant**
+
+Description:
+A RAG-powered personal assistant that ingests professional information from CV, LinkedIn, and GitHub into a FAISS vector store.
+
+Known capabilities:
+- RAG pipeline.
+- FAISS vector search.
+- Per-session conversation memory.
+- IP-based rate limiting.
+- Secure admin endpoints.
+- GitHub Actions CI/CD.
+- Docker deployment.
+- Hugging Face Spaces integration.
+- Portfolio chatbot integration.
+
+GitHub:
+https://github.com/MohammedAymen/personal-ai-agent
+
+**2. CVMatch — AI Job Matcher**
+
+Description:
+An AI-powered job-matching system that analyzes job opportunities against a candidate's CV.
+
+Known capabilities:
+- Playwright-based job scraping.
+- ChromaDB.
+- Sentence Transformers.
+- Embedding similarity.
+- LLM-based job scoring.
+- Multi-provider fallback.
+- Groq, Gemini, and Ollama.
+- Quota and cooldown handling.
+- Job recommendations.
+- Gap analysis.
+- Notion integration.
+
+GitHub:
+https://github.com/MohammedAymen/CVMATCH
+
+**3. Smart Learning Platform — AI-Powered**
+
+Description:
+An adaptive learning platform developed as a freelance client project.
+
+Known capabilities:
+- Personalized learning paths.
+- AI-generated MCQs.
+- Live coding assessments.
+- Context-aware AI tutor.
+- Automated grading.
+- Multi-language code evaluation.
+- Retry logic.
+- Multi-model fallback.
+- FastAPI.
+- Railway deployment.
+
+GitHub:
+https://github.com/MohammedAymen/ai_service
+
+**4. Blockchain-Based Secure Voting System**
+
+Description:
+A graduation project combining blockchain-based voting with identity verification.
+
+Known capabilities:
+- Blockchain-based records.
+- DeepFace.
+- Facial recognition.
+- Anti-spoofing.
+- OCR ID verification.
+- Database cross-checking.
+- AWS EC2 APIs.
+
+GitHub:
+https://github.com/MohammedAymen/Matching-IDs
+
+**5. Skin Lesion Classification — MobileNetV3**
+
+Description:
+A deep learning classification project involving seven skin disease categories.
+
+Known details from the existing portfolio:
+- MobileNetV3Small.
+- TensorFlow.
+- Class-weighted loss.
+- 81.6% reported test accuracy.
+- 0.984 reported AUC.
+- TFLite deployment.
+
+Verify metrics and claims against the project before publishing them.
+
+GitHub:
+https://github.com/MohammedAymen/skin-lesion-classification
+
+**6. Warrior AI Game**
+
+Description:
+An interactive game featuring algorithmic pathfinding and enemy navigation.
+
+Known capabilities:
+- A* pathfinding.
+- Grid-based obstacle detection.
+- Real-time combat.
+- Scoring system.
+
+GitHub:
+https://github.com/MohammedAymen/Warrior-Game
+
+---
+
+# 7. GITHUB INTEGRATION
+
+Build a real GitHub integration.
+
+GitHub profile:
+https://github.com/MohammedAymen
+
+Requirements:
+
+- Retrieve public repositories using the GitHub API.
+- Display repository names.
+- Descriptions.
+- Programming languages.
+- Stars.
+- Forks.
+- Repository URLs.
+- Last updated date.
+- Optional topics and tags.
+- Optional contribution activity.
+
+Provide filters such as:
+
+- All
+- Python
+- C++
+- AI / ML
+- Backend
+- Other categories
+
+Important:
+
+- Avoid excessive API requests.
+- Implement caching.
+- Handle API rate limits.
+- Handle loading and error states.
+- Allow manual project curation.
+- Allow featured projects to be selected manually.
+- Never allow GitHub API failures to break the portfolio.
+
+The portfolio must not blindly display every repository as a major project.
+
+Curated projects should have richer descriptions and media than automatically discovered repositories.
+
+---
+
+# 8. EXPERIENCE SECTION
+
+Create a clean professional career timeline.
+
+Initial content:
+
+### AI Programming Instructor
+iSchool — Digital Egypt Cubs Initiative (DECI)
+2026 — Present
+
+- Teaching programming fundamentals.
+- Teaching Levels 1 and 2.
+- Working with groups of approximately 30 students.
+- Designing practical programming exercises and learning activities.
+
+### Freelance AI / Backend Developer
+Independent Client Project
+2025
+
+- Built an AI-powered adaptive learning platform.
+- Developed backend services using FastAPI.
+- Integrated Gemini and Piston APIs.
+- Implemented automated grading and multi-language code evaluation.
+- Added retry logic and multi-model fallback.
+- Deployed the application on Railway.
+- Delivered the project to the client.
+
+### Python & AI Instructor
+TROSC Team
+2022 — 2024
+
+- Delivered practical Python and AI training.
+- Worked with groups of 50+ students.
+- Covered Machine Learning, Computer Vision, and practical project development.
+
+### Data Science Intern
+El Masriya Co.
+2023
+
+- Participated in a structured summer internship.
+- Focused on data analysis, visualization, and core Machine Learning concepts.
+
+All experience information must remain editable.
+
+---
+
+# 9. EDUCATION & CERTIFICATIONS
+
+Initial education:
+
+**B.Sc. Computer Science**
+
+Faculty of Computers & Information — Suez Canal University
+
+2020–2024
+
+Grade: Very Good
+
+Certifications:
+
+- ML Specialist — DeepLearning.AI
+- Introduction to Git & GitHub — Google
+- Get Started with Python — Google
+
+Additional information:
+
+- ECPC Problem Solving Contestant (2021–2024).
+- Arabic: Native.
+- English: Professional.
+
+Make these sections dynamic and editable.
+
+---
+
+# 10. AI PORTFOLIO ASSISTANT — VERY IMPORTANT
+
+The portfolio already has a dedicated AI assistant project.
+
+Do not replace it with a fake chatbot or a frontend-only scripted chatbot.
+
+Existing backend endpoint:
+
+`https://mohamed10ayman24-personal-ai-agent.hf.space/ask`
+
+Existing integration uses:
+
+POST request with:
+
+- `question`
+- `session_id`
+
+Expected response:
+
+- `answer`
+
+Inspect the existing Personal AI Agent repository and verify the actual API contract before implementing the integration.
+
+### Chatbot purpose
+
+The assistant should answer questions about Mohamed, his:
+
+- Skills.
+- Projects.
+- Experience.
+- Education.
+- Certifications.
+- Technical decisions.
+- GitHub repositories.
+- Engineering knowledge demonstrated through his projects.
+- Professional background.
+
+### UI requirements
+
+Build a polished floating chatbot.
+
+It should include:
+
+- Floating chat button.
+- Expandable chat window.
+- Welcome message.
+- Suggested questions.
+- Message history.
+- Loading indicator.
+- Typing indicator.
+- Error handling.
+- Retry functionality.
+- Responsive mobile layout.
+- Clear conversation option.
+- Session management.
+
+Suggested questions:
+
+- Tell me about Mohamed.
+- What are his strongest software engineering skills?
+- What backend projects has he built?
+- Explain his RAG architecture.
+- Tell me about CVMatch.
+- What makes his projects technically interesting?
+- What is his experience with FastAPI?
+- Show me his GitHub projects.
+
+### Chatbot behavior
+
+The assistant must:
+
+- Answer based on verified portfolio knowledge.
+- Avoid inventing experience.
+- Distinguish confirmed facts from unavailable information.
+- Give concise but useful answers.
+- Provide relevant project links when possible.
+- Handle questions outside the portfolio scope gracefully.
+- Never expose private admin information.
+- Never reveal API keys or backend secrets.
+
+If the existing backend needs improvement, propose and implement improvements without breaking its existing API.
+
+Do not hardcode the chatbot's answers in the frontend as the primary implementation.
+
+---
+
+# 11. CONTENT MANAGEMENT SYSTEM — ADMIN DASHBOARD
+
+This is a critical requirement.
+
+I want to manage the portfolio without editing HTML, CSS, or JavaScript every time.
+
+Build a private, secure admin dashboard.
+
+Suggested route:
+
+`/admin`
+
+The admin dashboard must be protected by authentication.
+
+Do not implement fake authentication or rely on hiding the admin URL.
+
+Use a proper authentication mechanism and secure sessions.
+
+### Admin dashboard capabilities
+
+#### A. Dashboard overview
+
+Display:
+
+- Total projects.
+- Featured projects.
+- Uploaded media.
+- Published content.
+- Draft content.
+- Recent updates.
+
+#### B. Manage projects
+
+Allow me to:
+
+- Add projects.
+- Edit projects.
+- Delete projects.
+- Duplicate projects.
+- Publish and unpublish projects.
+- Mark projects as featured.
+- Reorder projects.
+- Edit descriptions.
+- Manage technologies.
+- Add GitHub links.
+- Add live demos.
+- Add project galleries.
+- Add project videos.
+- Add architecture diagrams.
+- Add external resources.
+
+#### C. Media Manager — ESSENTIAL
+
+I specifically need the ability to upload and manage images and videos myself.
+
+Build a complete media library.
+
+Supported media types:
+
+**Images**
+- JPG
+- JPEG
+- PNG
+- WebP
+- SVG, only when safely handled.
+
+**Videos**
+- MP4
+- WebM
+- MOV, if supported by the selected storage solution.
+
+Also support external video URLs when appropriate, such as YouTube or Vimeo embeds.
+
+Media manager functionality:
+
+- Upload images.
+- Upload videos.
+- Multiple file uploads.
+- Drag-and-drop uploads.
+- Image previews.
+- Video previews.
+- File size display.
+- File type validation.
+- Upload progress.
+- Upload error handling.
+- Delete media.
+- Rename media.
+- Search media.
+- Filter by media type.
+- Add alt text.
+- Add descriptions.
+- Organize media into folders or collections.
+- Select existing media when editing a project.
+- Reuse the same media across different projects.
+- Set a project cover image.
+- Reorder project gallery images.
+- Set video thumbnails.
+
+I want to be able to open the dashboard, upload screenshots or videos, and immediately use them in the relevant project.
+
+Do not implement a fake upload interface that only stores files in browser memory.
+
+Uploads must be persisted using real storage.
+
+### Storage architecture — REQUIRED: SUPABASE STORAGE
+
+Use **Supabase Storage as the required primary media-storage provider** for this project. Do not leave the choice between Supabase Storage, AWS S3, Cloudinary, or Google Drive to the implementation agent.
+
+Use Supabase as the primary managed backend platform where appropriate:
+
+- **Supabase Database (PostgreSQL):** store portfolio content and media metadata.
+- **Supabase Auth:** authenticate the portfolio administrator.
+- **Supabase Storage:** store uploaded images, videos, and resume files.
+- **Supabase Row Level Security (RLS):** protect database records and storage operations.
+
+Keep the existing Personal AI Agent backend separate unless inspection shows a clear, safe reason to integrate it. Do not rewrite or replace that AI backend just because Supabase is being introduced.
+
+#### Storage requirements
+
+- Create a clearly named Supabase Storage bucket (or a small number of purpose-specific buckets) for portfolio media.
+- Store actual image and video files in Supabase Storage; store only their metadata and storage paths in PostgreSQL.
+- Store metadata such as file name, storage path, MIME type, size, dimensions when available, alt text, description, upload date, and related project references.
+- Support JPG, JPEG, PNG, and WebP images. Support SVG only after safe validation and sanitization; otherwise reject it.
+- Support MP4 and WebM videos. Accept MOV only if the target browsers and delivery setup support it reliably.
+- Restrict upload, replacement, and deletion to the authenticated administrator.
+- Configure Storage RLS policies so public visitors can read only published public assets, while only the authenticated administrator can upload, replace, move, or delete files.
+- Never expose the Supabase service-role key in frontend code. Use only the publishable/anon key in the browser, protected by correctly configured RLS policies. Any service-role operation must run only in a trusted server environment.
+- Validate file type, file size, and file names. Do not trust the browser-provided MIME type alone.
+- Use signed URLs for private files and public URLs only for assets intentionally published for public viewing.
+- Avoid storing large media binaries in PostgreSQL.
+- Do not use temporary server filesystem storage as the permanent media store.
+- Handle upload progress, failures, retries, and cleanup of orphaned files.
+- For large video uploads, evaluate Supabase resumable upload support and implement it where appropriate.
+- Optimize images before upload when appropriate, while preserving suitable quality.
+- Use lazy loading and video thumbnails on the public site; do not autoplay large videos.
+- Document bucket setup, RLS policies, file-size limits, and required environment variables.
+
+#### Provider abstraction
+
+Implement a small media-storage service/module so application code does not depend directly on Supabase-specific URL construction or storage calls everywhere. Supabase Storage is the provider used now, but this abstraction should make a future migration to another provider possible without redesigning the portfolio.
+
+Do not silently upload duplicate copies to Google Drive, AWS S3, Cloudinary, or another provider. Supabase Storage is the single source of truth for uploaded portfolio media unless a future migration is explicitly requested.
+
+### D. Manage personal information
+
+Allow editing:
+
+- Name.
+- Title.
+- Bio.
+- Profile image.
+- Contact details.
+- Social links.
+- Resume.
+- Availability status.
+- Hero section text.
+
+### E. Manage experience, skills, education, and certifications
+
+All must be editable without changing source code.
+
+### F. Manage chatbot configuration
+
+Where appropriate, allow:
+
+- Editing welcome message.
+- Managing suggested questions.
+- Enabling or disabling the chatbot.
+- Configuring the public assistant endpoint.
+- Displaying connection status.
+
+Never expose private backend credentials in the browser.
+
+### G. Site settings
+
+Allow managing:
+
+- Theme defaults.
+- Navigation labels.
+- SEO metadata.
+- Social preview image.
+- Contact links.
+- Footer text.
+- Featured projects.
+- Section visibility.
+
+---
+
+# 12. RESUME MANAGEMENT
+
+Implement a professional resume section.
+
+Requirements:
+
+- Downloadable PDF.
+- Admin ability to replace the PDF.
+- Resume preview or download CTA.
+- Clear file version handling.
+- Optional ability to maintain multiple resume versions.
+
+The public site must always point to the currently published resume.
+
+Never invent a resume document if no valid file is available.
+
+---
+
+# 13. CONTACT SECTION
+
+Build a professional contact area.
+
+Initial contact information:
+
+Email:
+mohamed10ayman24@gmail.com
+
+Phone:
++20 01273670200
+
+LinkedIn:
+https://www.linkedin.com/in/mohamed-aymen-750236225
+
+GitHub:
+https://github.com/MohammedAymen
+
+Requirements:
+
+- Clickable email.
+- Clickable phone.
+- LinkedIn link.
+- GitHub link.
+- Optional contact form.
+- Proper form validation.
+- Success and failure states.
+- Spam protection if a backend contact form is implemented.
+
+Do not expose private administrative contact information.
+
+Allow contact details to be updated through the dashboard.
+
+---
+
+# 14. TECHNICAL ARCHITECTURE
+
+The website must be built with maintainability and extensibility in mind.
+
+Preferred frontend direction:
+
+- HTML5.
+- CSS3.
+- JavaScript (ES6+).
+
+You may use a suitable frontend framework if there is a strong technical reason, but do not introduce unnecessary complexity.
+
+The backend can use a suitable production-ready technology.
+
+Since an existing Python/FastAPI AI backend may already be available, inspect it before deciding whether to reuse or extend it.
+
+### Architecture requirements
+
+Use Supabase as the default managed backend foundation for the portfolio's database, administrator authentication, and media storage. Do not assume that Supabase replaces the existing Personal AI Agent API.
+
+Separate concerns properly:
+
+- UI components.
+- Application logic.
+- API integration.
+- Authentication.
+- Data access.
+- Media storage.
+- Admin functionality.
+- Configuration.
+- Theme management.
+
+Avoid placing the entire application into one enormous HTML file.
+
+Use a clean, understandable project structure.
+
+### Backend requirements
+
+Use Supabase Auth, PostgreSQL, and Storage for the core portfolio content-management backend where they fit the requirements. Add a separate server/API layer only where it provides a concrete security or integration benefit. The existing Personal AI Agent remains its own backend integration.
+
+Where needed, implement:
+
+- Authentication.
+- Authorization.
+- Project CRUD.
+- Experience CRUD.
+- Skills CRUD.
+- Education CRUD.
+- Certifications CRUD.
+- Media upload management.
+- Site configuration.
+- Resume management.
+- Contact form handling.
+- GitHub integration support.
+
+### Database — REQUIRED: SUPABASE POSTGRESQL
+
+Use the PostgreSQL database provided by Supabase as the primary database for portfolio content and administration.
+
+Suggested entities:
+
+- AdminUsers
+- Projects
+- ProjectMedia
+- MediaAssets
+- Skills
+- SkillCategories
+- Experiences
+- Education
+- Certifications
+- SiteSettings
+- ResumeFiles
+
+Use appropriate relationships and indexes.
+
+Provide database migrations or a reliable schema initialization mechanism.
+
+### Security
+
+Implement:
+
+- Correct Supabase Row Level Security (RLS) policies for every table exposed to the client.
+- Correct Supabase Storage policies for every bucket.
+- Server-side validation for privileged operations and uploads where applicable.
+- Authentication.
+- Role-based authorization where necessary.
+- Secure session handling.
+- CSRF protection where applicable.
+- Rate limiting for sensitive endpoints.
+- Secure file upload validation.
+- Safe output rendering.
+- Protection against common web vulnerabilities.
+- Environment variables for secrets.
+- No hardcoded credentials.
+- No sensitive information committed to Git.
+
+Never trust frontend validation alone.
+
+---
+
+# 15. PERFORMANCE & SEO
+
+The website should be fast and search-engine friendly.
+
+Implement:
+
+- Semantic HTML.
+- Proper heading hierarchy.
+- SEO titles and descriptions.
+- Open Graph metadata.
+- Social sharing image.
+- Sitemap.
+- Robots.txt.
+- Optimized images.
+- Lazy loading.
+- Responsive images.
+- Video loading optimization.
+- Efficient JavaScript.
+- Proper caching.
+- Accessible navigation.
+- Keyboard accessibility.
+- Reduced-motion support.
+
+Avoid loading large videos automatically.
+
+Use video thumbnails and load the video player only when needed.
+
+---
+
+# 16. RESPONSIVE DESIGN
+
+The website must work exceptionally well on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phones.
+
+Pay special attention to:
+
+- Navigation.
+- Project cards.
+- Project galleries.
+- Video players.
+- Chatbot.
+- Admin dashboard.
+- Upload forms.
+- Media previews.
+- Theme selector.
+
+The mobile experience must be designed intentionally, not simply squeezed into a smaller screen.
+
+---
+
+# 17. OPTIONAL PREMIUM FEATURES
+
+If they can be implemented cleanly without compromising the core product, consider:
+
+- Animated project architecture diagrams.
+- Interactive technical skill map.
+- GitHub activity visualization.
+- Project filtering and search.
+- Command-palette navigation.
+- Keyboard shortcuts.
+- Project comparison.
+- Timeline animations.
+- Scroll progress indicator.
+- Interactive terminal-inspired component.
+- Visitor-friendly sitemap.
+- English/Arabic language support.
+
+These are secondary to the core functionality.
+
+Do not add features just to make the site look complicated.
+
+---
+
+# 18. CONTENT & WRITING GUIDELINES
+
+The portfolio's language should be professional, clear, and natural.
+
+Default public language: English.
+
+Avoid:
+
+- Generic marketing language.
+- Excessive buzzwords.
+- Empty claims.
+- Fake statistics.
+- Unsupported achievements.
+- Artificially inflated expertise.
+- Repeating the same information in every section.
+
+Emphasize real engineering work.
+
+Explain what was built, what problem it solved, what technologies were used, and what engineering challenges were addressed.
+
+Use concise descriptions on project cards and richer technical explanations on individual project pages.
+
+All content must be editable through the admin dashboard.
+
+---
+
+# 19. IMPLEMENTATION WORKFLOW
+
+Follow this workflow.
+
+### Phase 1 — Inspection
+
+- Inspect existing HTML.
+- Inspect available GitHub repositories.
+- Inspect the current AI assistant backend.
+- Identify reusable functionality.
+- Identify missing functionality.
+- Identify infrastructure requirements.
+
+### Phase 2 — Architecture
+
+- Define the application architecture.
+- Choose the frontend approach while respecting the preferred HTML5, CSS3, and JavaScript direction.
+- Use Supabase PostgreSQL as the primary database.
+- Use Supabase Auth for administrator authentication.
+- Use Supabase Storage as the required primary media store.
+- Define database tables, relationships, indexes, and migrations.
+- Define Storage buckets and RLS policies.
+- Define API contracts and any necessary trusted server-side operations.
+- Keep the existing Personal AI Agent backend as a separate integration unless inspection justifies a safe change.
+- Document security decisions and required Supabase configuration.
+
+### Phase 3 — UI/UX
+
+- Build the design system.
+- Define typography and color tokens.
+- Implement light, dark, and system themes.
+- Build reusable UI components.
+- Implement responsive layouts.
+
+### Phase 4 — Public Portfolio
+
+Implement all public sections and project pages.
+
+### Phase 5 — Backend & Database
+
+Implement Supabase PostgreSQL, schema migrations, RLS policies, Supabase Auth integration, and any required trusted server-side APIs. Keep secrets and privileged operations off the client.
+
+### Phase 6 — Admin Dashboard
+
+Implement secure authentication and all content-management features.
+
+### Phase 7 — Media Management
+
+Implement actual image and video upload, storage, preview, organization, and deletion using Supabase Storage. Verify bucket configuration, authenticated upload permissions, public/private access behavior, RLS policies, upload limits, and persistence after refresh and deployment.
+
+### Phase 8 — AI Assistant
+
+Integrate the existing Personal AI Agent backend and verify the actual API contract.
+
+### Phase 9 — GitHub Integration
+
+Implement dynamic repository retrieval and caching.
+
+### Phase 10 — Testing & Optimization
+
+Test the complete application.
+
+Fix errors before declaring the project complete.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Test the following:
+
+- Public pages load correctly.
+- All navigation links work.
+- All three themes work.
+- Theme preference persists.
+- Mobile layouts work.
+- Project filtering works.
+- Project detail pages work.
+- GitHub API failures are handled.
+- Chatbot sends real requests.
+- Chatbot handles errors.
+- Admin login works.
+- Unauthorized users cannot access protected operations.
+- Supabase database RLS policies are tested for public and administrator roles.
+- Supabase Storage policies are tested for public reads and administrator-only writes/deletes.
+- Projects can be created and edited.
+- Media uploads work.
+- Uploaded files persist after refreshing.
+- Uploaded videos can be played.
+- Existing media can be reused.
+- Files can be deleted safely.
+- Resume replacement works.
+- Contact functionality works if implemented.
+- No broken links.
+- No critical console errors.
+- No exposed secrets.
+
+Add appropriate automated tests for important backend logic and API endpoints.
+
+---
+
+# 21. DEPLOYMENT & DOCUMENTATION
+
+Prepare the project for deployment.
+
+Provide:
+
+- Complete source code.
+- Clean project structure.
+- `.env.example` without real secrets.
+- Supabase project setup instructions.
+- Supabase PostgreSQL schema and migration instructions.
+- Supabase Auth administrator setup instructions.
+- Supabase Storage bucket and RLS policy setup instructions.
+- Required Supabase environment variables and safe key-handling instructions.
+- Local development instructions.
+- Build instructions.
+- Deployment instructions.
+- Admin account initialization instructions.
+- GitHub integration configuration.
+- Chatbot integration configuration.
+- Troubleshooting guide.
+
+Do not assume that local storage will work in production.
+
+Make sure uploaded media remains available after deployment and application restarts.
+
+Do not claim deployment is complete unless it has actually been deployed and verified.
+
+---
+
+# 22. FINAL DELIVERABLES
+
+At the end, deliver:
+
+1. A complete working portfolio.
+2. A professional responsive design.
+3. Light, Dark, and System themes.
+4. A working AI chatbot connected to the existing backend.
+5. Dynamic GitHub integration.
+6. Detailed project pages.
+7. Image and video galleries.
+8. A secure admin dashboard.
+9. A real media upload and management system.
+10. Editable personal information and portfolio content.
+11. Resume management.
+12. Database and storage implementation.
+13. Deployment-ready configuration.
+14. Complete documentation.
+15. Testing results.
+
+### Definition of Done
+
+The project is not complete if it only looks good.
+
+It is complete when I can:
+
+- Open the portfolio and browse it on desktop or mobile.
+- Switch between light, dark, and system themes.
+- Ask the AI assistant questions about my background.
+- View my real GitHub projects.
+- Open detailed project pages.
+- Log into a protected admin dashboard.
+- Add a new project without touching source code.
+- Upload images and videos from my computer into Supabase Storage.
+- Preview and organize uploaded media.
+- Attach media to projects.
+- Edit my skills, experience, education, and biography.
+- Replace my resume.
+- Publish or unpublish content.
+- Refresh the website and find all changes still saved.
+
+**Build the complete application, not just a prototype.**
+
+Prioritize functionality, engineering quality, maintainability, security, performance, and exceptional design.
+
+Make thoughtful decisions independently and document any external service or credentials that I need to configure.
+
+Start by inspecting the existing project and available repositories, then proceed with implementation.
