@@ -77,7 +77,7 @@ export function useCertifications() {
 }
 
 export function useGithub() {
-  return useQuery<{ repos: GithubRepo[]; cached: boolean; stale?: boolean; username: string }>({
+  return useQuery<{ repos: GithubRepo[]; cached: boolean; stale?: boolean; fallback?: boolean; username: string; note?: string }>({
     queryKey: ["github"],
     queryFn: () => jsonFetch("/api/github"),
     staleTime: 5 * 60 * 1000,

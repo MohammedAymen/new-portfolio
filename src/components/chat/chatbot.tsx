@@ -69,7 +69,7 @@ export function Chatbot() {
 
   if (!settings?.chatbotEnabled) return null;
 
-  const send = async (text?: string) => {
+  const send = async (text?: string, isRetry = false) => {
     const question = (text ?? input).trim();
     if (!question || loading) return;
     setInput("");
@@ -95,6 +95,24 @@ export function Chatbot() {
       });
       const data = await res.json();
       if (!res.ok || !data.answer) {
+        // If the backend reports a cold-start and this is the first attempt,
+        // automatically retry once after a short delay so the visitor doesn't
+        // have to click "Retry" themselves the first time.
+        if (data.coldStart && !isRetry) {
+          pushMessage({
+            id: newId(),
+            role: "assistant",
+            content:
+              "The assistant is warming up on Hugging Face Spaces — retrying in 5 seconds…",
+            ts: Date.now(),
+            error: false,
+          });
+          setLoading(false);
+          setTimeout(() => {
+            void send(question, true);
+          }, 5000);
+          return;
+        }
         throw new Error(data.error ?? "Assistant did not respond. Try again.");
       }
       if (data.session_id && !chatSessionId) setChatSessionId(data.session_id);

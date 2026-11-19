@@ -60,7 +60,8 @@ export function GithubCard() {
             <h3 className="font-display font-semibold text-base leading-tight">GitHub</h3>
             <p className="text-xs text-muted-foreground">
               @{data?.username ?? "MohammedAymen"} · {repos.length} public repos · {totalStars} stars
-              {data?.stale && <span className="text-amber-500"> · cached</span>}
+              {data?.fallback && <span className="text-amber-500"> · curated</span>}
+              {data?.stale && !data?.fallback && <span className="text-amber-500"> · cached</span>}
             </p>
           </div>
         </div>

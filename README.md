@@ -87,8 +87,9 @@ Suggested questions, welcome title, welcome body, and enabled/disabled toggle ar
 - Fetches public repos via the GitHub REST API (`/users/{name}/repos`).
 - 10-minute in-memory cache to avoid rate limits.
 - Falls back to stale cache if the API fails (rate limit, network).
+- **Curated fallback**: if the API is unreachable on first load (rate-limited sandbox IP, network error), the portfolio serves a curated list of Mohamed's real repos so the section is never empty. The UI marks this state with a small "curated" hint and refreshes to live data on the next cache TTL.
 - Filters: All / Python / C++ / AI·ML / Backend / Other.
-- Never breaks the portfolio — on total failure it shows the cached set or an empty state with the "View full profile" link still intact.
+- Never breaks the portfolio — on total failure it shows the cached set or the curated fallback, and the "View full profile" link always works.
 
 To use an authenticated GitHub token (raises the rate limit from 60 to 5,000/hour):
 
@@ -303,7 +304,7 @@ To move from SQLite to Supabase Postgres:
 
 ## Notes & caveats
 
-- **Personal AI Agent endpoint**: the HF Space sleeps when idle. The first request may take ~30s to wake it; the chatbot shows a typing indicator and a graceful error with Retry if it times out. Once awake, subsequent requests are fast.
+- **Personal AI Agent endpoint**: the HF Space sleeps when idle. The first request may take ~30s to wake it. The `/api/chat` route detects the cold-start HTML response from Hugging Face and returns a `coldStart: true` flag; the chatbot UI then shows a clear "warming up" message and **auto-retries once after 5 seconds** so the visitor doesn't have to click Retry themselves the first time. If the second attempt also fails (Space still warming), the visitor gets a Retry button. Once awake, subsequent requests are fast.
 - **GitHub API**: unauthenticated requests are limited to 60/hour per IP. The 10-minute cache means a typical visitor never hits the limit. For higher traffic, set `GITHUB_TOKEN`.
 - **SQLite**: suitable for a single-admin portfolio. For multi-admin or high-traffic deployments, migrate to Postgres (see above).
 - **Contact form**: opens the visitor's email client (mailto:) rather than sending server-side email, so no email provider credentials are needed. To send server-side, integrate a provider like Resend by setting `CONTACT_FORWARD_TO` and replacing the `/api/contact` handler.

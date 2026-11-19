@@ -67,9 +67,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const data = await upstream.json().catch(() => ({}));
+    // Detect Hugging Face Space cold-start: when the Space is sleeping, HF
+    // responds with the homepage HTML (200 OK) instead of the FastAPI JSON.
+    // We sniff the content-type and a couple of HTML markers so the user gets
+    // an actionable message instead of "no answer".
+    const contentType = upstream.headers.get("content-type") ?? "";
+    const rawText = await upstream.text();
+    if (
+      contentType.includes("text/html") ||
+      rawText.trimStart().startsWith("<!DOCTYPE html") ||
+      rawText.includes("huggingface.co")
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "The AI assistant is warming up on Hugging Face Spaces (cold start). It usually takes 20–40 seconds — please retry in a moment.",
+          answer: null,
+          coldStart: true,
+        },
+        { status: 503 }
+      );
+    }
+
+    let data: unknown;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      return NextResponse.json(
+        {
+          error: "Assistant returned an unexpected response. Please try again.",
+          answer: null,
+        },
+        { status: 502 }
+      );
+    }
     const answer =
-      (data.answer as string | undefined)?.toString().trim() ||
+      (data as { answer?: string })?.answer?.toString().trim() ||
       extractAnyString(data) ||
       "";
     if (!answer) {
