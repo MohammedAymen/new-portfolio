@@ -196,15 +196,23 @@ See *Migrating media storage to Supabase* below.
 
 ## Environment variables
 
-Copy `.env.example` to `.env` and fill in:
+Copy `.env.example` to `.env` and fill in. **`NEXTAUTH_SECRET` is required** — without it, NextAuth auto-generates a new secret on every dev-server restart, so session cookies from a previous restart fail to decrypt and the admin login appears to silently fail (you sign in, the page reloads, and you're back at the login screen with a `[next-auth][error][JWT_SESSION_ERROR] decryption operation failed` in the server log).
+
+Generate a stable secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+Full `.env`:
 
 ```bash
 # Database (SQLite for local/dev)
 DATABASE_URL=file:/home/z/my-project/db/custom.db
 
-# NextAuth
+# NextAuth — REQUIRED for JWT session cookies
 NEXTAUTH_URL=http://localhost:3000
-NEXTAUTH_SECRET=change-this-to-a-long-random-string
+NEXTAUTH_SECRET=<output of the command above>
 
 # Optional: raise GitHub API rate limit from 60 to 5,000/hour
 GITHUB_TOKEN=
@@ -215,6 +223,8 @@ CONTACT_FORWARD_TO=
 # Storage provider: "local" (default) or "supabase" (see migration guide)
 STORAGE_PROVIDER=local
 ```
+
+After changing `.env`, the Next.js dev server automatically reloads (look for `Reload env: .env` in `dev.log`). Clear any stale session cookies in the browser (`agent-browser cookies clear` or DevTools → Application → Cookies) before retrying login.
 
 ---
 
@@ -303,6 +313,8 @@ To move from SQLite to Supabase Postgres:
 ---
 
 ## Notes & caveats
+
+- **NextAuth `NEXTAUTH_SECRET`**: required for JWT session cookies. Without it, the dev server regenerates a secret on every restart and existing session cookies fail to decrypt — the admin login will silently fail (sign in → reload → back at login screen). The `.env` file ships with a stable secret; if you clone this repo fresh, generate your own with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 - **Personal AI Agent endpoint**: the HF Space sleeps when idle. The first request may take ~30s to wake it. The `/api/chat` route detects the cold-start HTML response from Hugging Face and returns a `coldStart: true` flag; the chatbot UI then shows a clear "warming up" message and **auto-retries once after 5 seconds** so the visitor doesn't have to click Retry themselves the first time. If the second attempt also fails (Space still warming), the visitor gets a Retry button. Once awake, subsequent requests are fast.
 - **GitHub API**: unauthenticated requests are limited to 60/hour per IP. The 10-minute cache means a typical visitor never hits the limit. For higher traffic, set `GITHUB_TOKEN`.

@@ -1,0 +1,26 @@
+# ---- Database ----
+# SQLite for local/dev. For Supabase Postgres, replace with the connection string.
+DATABASE_URL=file:/home/z/my-project/db/custom.db
+
+# ---- NextAuth (REQUIRED) ----
+# A stable secret for signing/encrypting JWT session cookies.
+# Generate one with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+# NEVER commit a real secret to git. Without this, the dev server regenerates
+# a secret on every restart and existing session cookies fail to decrypt
+# (JWT_SESSION_ERROR: decryption operation failed).
+NEXTAUTH_SECRET=replace-with-a-long-random-base64-string
+NEXTAUTH_URL=http://localhost:3000
+
+# ---- GitHub (optional) ----
+# Raises the GitHub API rate limit from 60 to 5,000/hour.
+# Without it, the portfolio falls back to a curated repo list on rate-limit.
+GITHUB_TOKEN=
+
+# ---- Storage (optional) ----
+# "local" (default, writes to public/uploads/) or "supabase"
+# See README for the Supabase Storage migration guide.
+STORAGE_PROVIDER=local
+
+# ---- Contact form (optional) ----
+# Defaults to mohamed10ayman24@gmail.com if unset.
+CONTACT_FORWARD_TO=
