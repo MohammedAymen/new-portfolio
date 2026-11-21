@@ -34,6 +34,8 @@ type State = {
     | "experience"
     | "education"
     | "certifications"
+    | "leadership"
+    | "gallery"
     | "settings"
     | "resume";
   setAdminTab: (t: State["adminTab"]) => void;

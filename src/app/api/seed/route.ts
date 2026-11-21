@@ -78,12 +78,20 @@ export async function POST(req: NextRequest) {
     await db.certification.create({ data: c });
   }
 
+  // Leadership (TROSC + ECPC) — only seed if empty, so admin edits persist.
+  if ((await db.leadership.count()) === 0) {
+    for (const l of seedData.leadership) {
+      await db.leadership.create({ data: l });
+    }
+  }
+
   return NextResponse.json({
     ok: true,
     adminEmail,
     projects: seedData.projects.length,
     skillCategories: seedData.skillCategories.length,
     experiences: seedData.experiences.length,
+    leadership: seedData.leadership.length,
     education: seedData.education.length,
     certifications: seedData.certifications.length,
   });

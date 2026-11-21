@@ -14,6 +14,8 @@ import {
   Briefcase,
   GraduationCap,
   Award,
+  Users,
+  Camera,
   Settings,
   FileText,
   LogOut,
@@ -32,6 +34,8 @@ const TABS = [
   { id: "experience", label: "Experience", icon: Briefcase },
   { id: "education", label: "Education", icon: GraduationCap },
   { id: "certifications", label: "Certifications", icon: Award },
+  { id: "leadership", label: "Leadership", icon: Users },
+  { id: "gallery", label: "Gallery", icon: Camera },
   { id: "resume", label: "Resume", icon: FileText },
   { id: "settings", label: "Settings", icon: Settings },
 ] as const;

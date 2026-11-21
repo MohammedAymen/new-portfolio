@@ -47,8 +47,10 @@ To reset or re-seed, sign in and `POST /api/seed` again (it wipes projects/skill
 - **About** with a concise professional intro and highlight cards.
 - **Skills** grouped into 5 categories — no fake percentage bars.
 - **Projects** gallery with filters (All / Featured / AI·ML / Backend / Other) and a detailed project dialog (overview, problem, solution, features, architecture, challenges, results, technologies, gallery, video, links).
-- **Experience** timeline with current-role indicator.
-- **Education & certifications** plus extras (ECPC, languages, military service).
+- **Experience** timeline with current-role indicator (iSchool, Freelance, Data Science Intern).
+- **Leadership & Community** section — volunteer leadership (TROSC), competitive programming (ECPC), and community work, kept separate from professional experience so the engineering work stays the focus. Includes an interactive photo gallery.
+- **Education & certifications** plus extras (languages, military service).
+- **Photo Gallery** — compact, horizontally-scrollable carousel with mouse drag, touch swipe, navigation arrows, and a full-screen lightbox (prev/next/close, keyboard navigation, thumbnail strip). Organized by category: TROSC Leadership & Events, Technical Bootcamps & Workshops, Hackathons & Competitions, Media & TV Appearance, Community Partnerships. Shows a polished empty state when no photos have been uploaded.
 - **Contact** section with clickable email/phone/LinkedIn/GitHub, a working contact form (opens visitor's email client pre-filled), and an embedded GitHub widget.
 - **Footer** with quick links and back-to-top.
 - **Scroll progress** indicator.
@@ -106,7 +108,7 @@ Tabs:
 
 | Tab | Capabilities |
 | --- | --- |
-| Overview | Stats, recent projects, quick start |
+| Overview | Stats (incl. Leadership & Gallery counts), recent projects, quick start |
 | Projects | Create / edit / duplicate / delete, publish/unpublish, feature toggle, full project form (title, slug, descriptions, problem/solution/architecture/challenges/results, features & technologies lists, category, status, order, GitHub/demo/docs URLs, video URLs) |
 | Media | Drag-and-drop upload, multiple files, image + video previews, search, type filter, copy URL, delete, preview dialog with metadata |
 | Profile | Name, title, bio, hero headline/subline, contact details, social links, location, availability, profile image URL |
@@ -114,6 +116,8 @@ Tabs:
 | Experience | CRUD with role, organization, period, current flag, description, bullets |
 | Education | CRUD with degree, institution, period, grade |
 | Certifications | CRUD with name, issuer, date, URL |
+| Leadership | CRUD for leadership/achievement/competition/community entries (role, organization, period, category, description, bullets) |
+| Gallery | Drag-and-drop image upload by category (5 categories), per-photo caption + description + category editing, reorder up/down within category, delete with confirmation, uses the existing media storage system |
 | Resume | Upload/replace PDF (≤ 8MB), display label; replaces the previous file in storage |
 | Settings | Chatbot enable/endpoint/welcome/suggested questions, default theme, GitHub username, footer text, SEO title/description/social image |
 

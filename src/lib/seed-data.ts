@@ -399,20 +399,6 @@ export const seedData = {
       order: 2,
     },
     {
-      role: "Team Lead & Instructor (Volunteer)",
-      organization: "TROSC Student Team",
-      period: "2022 — 2024",
-      current: false,
-      description:
-        "Led a 200+ volunteer student team: events, bootcamps, and outside collaborations. Taught Python and AI to cohorts of 50+.",
-      bullets: stringifyArray([
-        "Led 200+ volunteer students across events, bootcamps, and outside collaborations",
-        "Taught Python and AI to cohorts of 50+ students",
-        "Covered Machine Learning, Computer Vision, and practical project development",
-      ]),
-      order: 3,
-    },
-    {
       role: "Data Science Intern",
       organization: "El Masriya Co.",
       period: "2023",
@@ -425,7 +411,40 @@ export const seedData = {
         "Exploratory data analysis and visualization",
         "Built and evaluated ML models",
       ]),
-      order: 4,
+      order: 3,
+    },
+  ],
+  leadership: [
+    {
+      role: "Team Lead & Instructor (Volunteer)",
+      organization: "TROSC Student Team",
+      period: "2022 — 2024",
+      current: false,
+      category: "leadership",
+      description:
+        "Led a 200+ volunteer student team running events, bootcamps, and outside collaborations. Taught Python and AI to cohorts of 50+ students, covering Machine Learning, Computer Vision, and practical project development.",
+      bullets: stringifyArray([
+        "Led 200+ volunteer students across events, bootcamps, and outside collaborations",
+        "Taught Python and AI to cohorts of 50+ students",
+        "Covered Machine Learning, Computer Vision, and practical project development",
+        "Organized community partnerships and technical workshops",
+      ]),
+      order: 1,
+    },
+    {
+      role: "ECPC Problem Solving Contestant",
+      organization: "Egyptian Collegiate Programming Contest",
+      period: "2021 — 2024",
+      current: false,
+      category: "competition",
+      description:
+        "Four years of competitive programming in C++ through the ECPC, building solid algorithms and problem-solving fundamentals.",
+      bullets: stringifyArray([
+        "Competed in the Egyptian Collegiate Programming Contest across four seasons",
+        "Built solid fundamentals in algorithms, data structures, and C++",
+        "Practiced team-based problem solving under time pressure",
+      ]),
+      order: 2,
     },
   ],
   education: [

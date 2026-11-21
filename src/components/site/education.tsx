@@ -2,11 +2,10 @@
 
 import { Section, SectionHeading } from "./section";
 import { useEducation, useCertifications } from "@/lib/api";
-import { GraduationCap, Award, Medal, Languages } from "lucide-react";
+import { GraduationCap, Award, Languages } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const EXTRAS = [
-  { icon: Medal, label: "ECPC Problem Solving Contestant", sub: "2021 – 2024" },
   { icon: Languages, label: "Languages", sub: "Arabic (Native) · English (Professional)" },
   { icon: Award, label: "Military Service", sub: "Completed (Apr 2025 – Jun 2026)" },
 ];

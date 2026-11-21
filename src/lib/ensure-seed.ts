@@ -56,6 +56,9 @@ export async function ensureSeed() {
   if ((await db.certification.count()) === 0) {
     for (const c of seedData.certifications) await db.certification.create({ data: c });
   }
+  if ((await db.leadership.count()) === 0) {
+    for (const l of seedData.leadership) await db.leadership.create({ data: l });
+  }
 
   seeded = true;
 }

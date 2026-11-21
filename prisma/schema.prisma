@@ -124,6 +124,36 @@ model Certification {
   order  Int     @default(0)
 }
 
+// Leadership, Achievements & Community Involvement entries.
+// Replaces the TROSC entry that used to live in Experience, plus
+// competitive programming (ECPC) moved here from the Education "Additional"
+// block so all community/achievement content lives in one place.
+model Leadership {
+  id           String  @id @default(cuid())
+  role         String
+  organization String
+  period       String
+  current      Boolean @default(false)
+  category     String  // leadership | achievement | competition | community
+  description  String?
+  bullets      String  // JSON array of strings
+  order        Int     @default(0)
+}
+
+// Photos for the interactive gallery in the Leadership section.
+// imageUrl points to an entry in MediaAsset.publicUrl (managed upload).
+// Categories match the suggested set in the master prompt.
+model GalleryPhoto {
+  id          String   @id @default(cuid())
+  imageUrl    String
+  caption     String?
+  description String?
+  category    String   // trosc-leadership | bootcamps | hackathons | media | partnerships
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 // Singleton-style site settings (single row keyed by id="site").
 model SiteSetting {
   id                  String  @id @default("site")

@@ -11,6 +11,8 @@ import type {
   Education,
   Certification,
   GithubRepo,
+  Leadership,
+  GalleryPhoto,
 } from "@/lib/types";
 
 async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
@@ -73,6 +75,21 @@ export function useCertifications() {
   return useQuery<Certification[]>({
     queryKey: ["certifications"],
     queryFn: () => jsonFetch<Certification[]>("/api/certifications"),
+  });
+}
+
+export function useLeadership() {
+  return useQuery<Leadership[]>({
+    queryKey: ["leadership"],
+    queryFn: () => jsonFetch<Leadership[]>("/api/leadership"),
+  });
+}
+
+export function useGallery() {
+  return useQuery<GalleryPhoto[]>({
+    queryKey: ["gallery"],
+    queryFn: () => jsonFetch<GalleryPhoto[]>("/api/gallery"),
+    staleTime: 60 * 1000,
   });
 }
 
@@ -266,5 +283,65 @@ export function useUploadResume() {
       return res.json() as Promise<{ resumeUrl: string; resumeLabel: string }>;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["profile"] }),
+  });
+}
+
+/* ---------- Leadership mutations ---------- */
+
+export function useSaveLeadership() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (l: Partial<Leadership> & { id?: string }) => {
+      if (l.id) return jsonFetch<Leadership>(`/api/leadership/${l.id}`, { method: "PUT", body: JSON.stringify(l) });
+      return jsonFetch<Leadership>("/api/leadership", { method: "POST", body: JSON.stringify(l) });
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["leadership"] }),
+  });
+}
+
+export function useDeleteLeadership() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => jsonFetch(`/api/leadership/${id}`, { method: "DELETE" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["leadership"] }),
+  });
+}
+
+/* ---------- Gallery mutations ---------- */
+
+export function useUploadGalleryPhoto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (vars: { file: File; caption?: string; description?: string; category: string }) => {
+      const form = new FormData();
+      form.append("file", vars.file);
+      form.append("category", vars.category);
+      if (vars.caption) form.append("caption", vars.caption);
+      if (vars.description) form.append("description", vars.description);
+      const res = await fetch("/api/gallery", { method: "POST", body: form });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || `Upload failed (${res.status})`);
+      }
+      return res.json() as Promise<GalleryPhoto>;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["gallery"] }),
+  });
+}
+
+export function usePatchGalleryPhoto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (vars: { id: string; caption?: string; description?: string; category?: string; order?: number }) =>
+      jsonFetch<GalleryPhoto>(`/api/gallery/${vars.id}`, { method: "PATCH", body: JSON.stringify(vars) }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["gallery"] }),
+  });
+}
+
+export function useDeleteGalleryPhoto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => jsonFetch(`/api/gallery/${id}`, { method: "DELETE" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["gallery"] }),
   });
 }

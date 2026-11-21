@@ -83,6 +83,44 @@ export type Certification = {
   order: number;
 };
 
+export type Leadership = {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  current: boolean;
+  category: "leadership" | "achievement" | "competition" | "community";
+  description: string | null;
+  bullets: string[];
+  order: number;
+};
+
+export type GalleryPhoto = {
+  id: string;
+  imageUrl: string;
+  caption: string | null;
+  description: string | null;
+  category: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export const GALLERY_CATEGORIES = [
+  { id: "trosc-leadership", label: "TROSC Leadership & Events" },
+  { id: "bootcamps", label: "Technical Bootcamps & Workshops" },
+  { id: "hackathons", label: "Hackathons & Competitions" },
+  { id: "media", label: "Media & TV Appearance" },
+  { id: "partnerships", label: "Community Partnerships" },
+] as const;
+
+export const LEADERSHIP_CATEGORIES = [
+  { id: "leadership", label: "Leadership" },
+  { id: "achievement", label: "Achievement" },
+  { id: "competition", label: "Competition" },
+  { id: "community", label: "Community" },
+] as const;
+
 export type Profile = {
   id: string;
   name: string;

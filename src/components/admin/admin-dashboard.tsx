@@ -9,6 +9,8 @@ import { SkillsManager } from "./skills-manager";
 import { ExperienceManager } from "./experience-manager";
 import { EducationManager } from "./education-manager";
 import { CertificationsManager } from "./certifications-manager";
+import { LeadershipManager } from "./leadership-manager";
+import { GalleryManager } from "./gallery-manager";
 import { SettingsManager } from "./settings-manager";
 import { ResumeManager } from "./resume-manager";
 import { useStore } from "@/lib/store";
@@ -26,6 +28,8 @@ export function AdminDashboard() {
       {adminTab === "experience" && <ExperienceManager />}
       {adminTab === "education" && <EducationManager />}
       {adminTab === "certifications" && <CertificationsManager />}
+      {adminTab === "leadership" && <LeadershipManager />}
+      {adminTab === "gallery" && <GalleryManager />}
       {adminTab === "resume" && <ResumeManager />}
       {adminTab === "settings" && <SettingsManager />}
     </AdminShell>

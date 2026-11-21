@@ -1,8 +1,8 @@
 "use client";
 
 import { Card } from "@/components/ui/card";
-import { useProjects, useMedia, useSkills, useExperiences, useEducation, useCertifications, useProfile } from "@/lib/api";
-import { FolderGit2, Image as ImageIcon, Code2, Briefcase, GraduationCap, Award, Star, Eye } from "lucide-react";
+import { useProjects, useMedia, useSkills, useExperiences, useEducation, useCertifications, useProfile, useLeadership, useGallery } from "@/lib/api";
+import { FolderGit2, Image as ImageIcon, Code2, Briefcase, GraduationCap, Award, Star, Eye, Users, Camera } from "lucide-react";
 import { useStore } from "@/lib/store";
 
 export function AdminOverview() {
@@ -12,6 +12,8 @@ export function AdminOverview() {
   const { data: experiences } = useExperiences();
   const { data: education } = useEducation();
   const { data: certs } = useCertifications();
+  const { data: leadership } = useLeadership();
+  const { data: gallery } = useGallery();
   const { data: profile } = useProfile();
   const { setAdminTab } = useStore();
 
@@ -29,6 +31,8 @@ export function AdminOverview() {
     { label: "Experiences", value: experiences?.length ?? 0, icon: Briefcase, tab: "experience" },
     { label: "Education", value: education?.length ?? 0, icon: GraduationCap, tab: "education" },
     { label: "Certifications", value: certs?.length ?? 0, icon: Award, tab: "certifications" },
+    { label: "Leadership", value: leadership?.length ?? 0, icon: Users, tab: "leadership" },
+    { label: "Gallery photos", value: gallery?.length ?? 0, icon: Camera, tab: "gallery" },
   ] as const;
 
   return (
