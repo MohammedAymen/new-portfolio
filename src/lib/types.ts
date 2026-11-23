@@ -89,9 +89,11 @@ export type Leadership = {
   organization: string;
   period: string;
   current: boolean;
-  category: "leadership" | "achievement" | "competition" | "community";
+  category: "leadership" | "achievement" | "competition" | "media";
   description: string | null;
   bullets: string[];
+  videoUrl: string | null;
+  galleryCategory: string | null;
   order: number;
 };
 
@@ -106,19 +108,21 @@ export type GalleryPhoto = {
   updatedAt: string;
 };
 
+// Each gallery category maps to a specific leadership entry,
+// so photos appear in the right contextual carousel.
 export const GALLERY_CATEGORIES = [
   { id: "trosc-leadership", label: "TROSC Leadership & Events" },
-  { id: "bootcamps", label: "Technical Bootcamps & Workshops" },
-  { id: "hackathons", label: "Hackathons & Competitions" },
-  { id: "media", label: "Media & TV Appearance" },
-  { id: "partnerships", label: "Community Partnerships" },
+  { id: "creativa-hackathon", label: "Creativa Hackathon" },
+  { id: "genz-bdaya", label: "GenZ — Bdaya Team" },
+  { id: "ecpc", label: "ECPC" },
+  { id: "tv-appearance", label: "TV Appearance" },
 ] as const;
 
 export const LEADERSHIP_CATEGORIES = [
   { id: "leadership", label: "Leadership" },
   { id: "achievement", label: "Achievement" },
   { id: "competition", label: "Competition" },
-  { id: "community", label: "Community" },
+  { id: "media", label: "Media" },
 ] as const;
 
 export type Profile = {

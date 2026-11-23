@@ -15,8 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, Trash2, Pencil, Save, Loader2 } from "lucide-react";
-import { LEADERSHIP_CATEGORIES } from "@/lib/types";
+import { Plus, Trash2, Pencil, Save, Loader2, Video, Link2 } from "lucide-react";
+import { LEADERSHIP_CATEGORIES, GALLERY_CATEGORIES } from "@/lib/types";
 import type { Leadership } from "@/lib/types";
 import { toast } from "sonner";
 
@@ -28,6 +28,8 @@ const EMPTY: Partial<Leadership> = {
   category: "leadership",
   description: "",
   bullets: [],
+  videoUrl: "",
+  galleryCategory: null,
   order: 0,
 };
 
@@ -130,6 +132,24 @@ export function LeadershipManager() {
               </Select>
             </div>
             <div className="space-y-1.5">
+              <Label className="text-xs flex items-center gap-1"><Link2 className="h-3 w-3" /> Gallery category</Label>
+              <Select
+                value={editing.galleryCategory ?? "__none"}
+                onValueChange={(v) => setEditing({ ...editing, galleryCategory: v === "__none" ? null : v })}
+              >
+                <SelectTrigger className="h-9">
+                  <SelectValue placeholder="None" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="__none">No gallery</SelectItem>
+                  {GALLERY_CATEGORIES.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-[10px] text-muted-foreground">Links this entry to its own photo carousel.</p>
+            </div>
+            <div className="space-y-1.5">
               <Label className="text-xs">Order</Label>
               <Input type="number" value={editing.order ?? 0} onChange={(e) => setEditing({ ...editing, order: Number(e.target.value) })} />
             </div>
@@ -144,6 +164,14 @@ export function LeadershipManager() {
               value={editing.bullets?.join("\n") ?? ""}
               onChange={(e) => setEditing({ ...editing, bullets: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) })}
               rows={5}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs flex items-center gap-1"><Video className="h-3 w-3" /> Video URL (optional — for media appearances)</Label>
+            <Input
+              value={editing.videoUrl ?? ""}
+              onChange={(e) => setEditing({ ...editing, videoUrl: e.target.value })}
+              placeholder="https://youtube.com/… or direct video URL"
             />
           </div>
           <div className="flex items-center justify-between rounded-lg border border-border p-3">

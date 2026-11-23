@@ -28,6 +28,8 @@ export async function POST(req: NextRequest) {
       category: body.category?.trim() || "leadership",
       description: body.description?.trim() || null,
       bullets: stringifyArray(body.bullets ?? []),
+      videoUrl: body.videoUrl?.trim() || null,
+      galleryCategory: body.galleryCategory?.trim() || null,
       order: Number(body.order ?? 0),
     },
   });

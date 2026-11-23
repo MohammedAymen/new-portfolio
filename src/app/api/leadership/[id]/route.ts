@@ -21,6 +21,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       ...(body.category !== undefined && { category: body.category.trim() || "leadership" }),
       ...(body.description !== undefined && { description: body.description?.trim() || null }),
       ...(body.bullets !== undefined && { bullets: stringifyArray(body.bullets ?? []) }),
+      ...(body.videoUrl !== undefined && { videoUrl: body.videoUrl?.trim() || null }),
+      ...(body.galleryCategory !== undefined && { galleryCategory: body.galleryCategory?.trim() || null }),
       ...(body.order !== undefined && { order: Number(body.order) }),
     },
   });

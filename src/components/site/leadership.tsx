@@ -3,16 +3,23 @@
 import { Section, SectionHeading } from "./section";
 import { PhotoCarousel } from "./photo-carousel";
 import { useLeadership, useGallery } from "@/lib/api";
-import { GALLERY_CATEGORIES, LEADERSHIP_CATEGORIES } from "@/lib/types";
 import type { GalleryPhoto, Leadership } from "@/lib/types";
-import { Users, Trophy, Medal, Heart, ChevronRight, Camera } from "lucide-react";
+import {
+  Users,
+  Trophy,
+  Medal,
+  Tv,
+  ChevronRight,
+  Play,
+  ExternalLink,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_ICON: Record<string, typeof Users> = {
   leadership: Users,
   achievement: Medal,
   competition: Trophy,
-  community: Heart,
+  media: Tv,
 };
 
 export function LeadershipSection() {
@@ -22,19 +29,10 @@ export function LeadershipSection() {
   const items = leadership ?? [];
   const photos = galleryPhotos ?? [];
 
-  // Group photos by category for the gallery tabs
-  const photosByCategory = GALLERY_CATEGORIES.map((cat) => ({
-    ...cat,
-    photos: photos.filter((p) => p.category === cat.id).sort((a, b) => a.order - b.order),
-  }));
-
-  // Group leadership entries by category label
-  const grouped = LEADERSHIP_CATEGORIES.map((cat) => ({
-    ...cat,
-    items: items.filter((l) => l.category === cat.id),
-  })).filter((g) => g.items.length > 0);
-
-  const hasAnyPhotos = photos.length > 0;
+  // Group entries into the three visual groups
+  const troscEntry = items.find((l) => l.category === "leadership");
+  const achievementEntries = items.filter((l) => l.category === "achievement" || l.category === "competition");
+  const mediaEntries = items.filter((l) => l.category === "media");
 
   return (
     <Section id="leadership" className="bg-surface/40">
@@ -44,53 +42,87 @@ export function LeadershipSection() {
         description="Volunteer leadership, competitive programming, and community work — kept separate from professional experience so the engineering work stays the focus."
       />
 
-      {/* Leadership entries grouped by category */}
-      <div className="mt-10 space-y-8">
-        {isLoading
-          ? Array.from({ length: 2 }).map((_, i) => (
-              <div key={i} className="h-32 rounded-xl border border-border bg-card animate-pulse" />
-            ))
-          : grouped.map((group) => (
-              <div key={group.id}>
-                <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2 mb-3">
-                  {(() => {
-                    const Icon = CATEGORY_ICON[group.id] ?? Users;
-                    return <Icon className="h-4 w-4" />;
-                  })()}
-                  {group.label}
-                </h3>
-                <div className="space-y-3">
-                  {group.items.map((item: Leadership) => (
-                    <LeadershipCard key={item.id} item={item} />
+      <div className="mt-10 space-y-10">
+        {isLoading ? (
+          Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="h-32 rounded-xl border border-border bg-card animate-pulse" />
+          ))
+        ) : (
+          <>
+            {/* Group A: TROSC Leadership */}
+            {troscEntry && (
+              <LeadershipGroup
+                title="Leadership & Community"
+                icon={Users}
+              >
+                <LeadershipCard item={troscEntry} />
+                <EntryCarousel
+                  photos={photos.filter((p) => p.category === troscEntry.galleryCategory)}
+                />
+              </LeadershipGroup>
+            )}
+
+            {/* Group B: Achievements & Competitions */}
+            {achievementEntries.length > 0 && (
+              <LeadershipGroup
+                title="Achievements & Competitions"
+                icon={Trophy}
+              >
+                <div className="space-y-4">
+                  {achievementEntries.map((item) => (
+                    <div key={item.id}>
+                      <LeadershipCard item={item} />
+                      <EntryCarousel
+                        photos={photos.filter((p) => p.category === item.galleryCategory)}
+                      />
+                    </div>
                   ))}
                 </div>
-              </div>
-            ))}
-      </div>
-
-      {/* Photo gallery — compact, doesn't dominate */}
-      <div className="mt-12">
-        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2 mb-4">
-          <Camera className="h-4 w-4" /> Photo Gallery
-        </h3>
-
-        {hasAnyPhotos ? (
-          <div className="space-y-5">
-            {photosByCategory.map(
-              (cat) =>
-                cat.photos.length > 0 && (
-                  <div key={cat.id}>
-                    <div className="text-xs font-medium text-muted-foreground mb-2">{cat.label}</div>
-                    <PhotoCarousel photos={cat.photos as GalleryPhoto[]} />
-                  </div>
-                )
+              </LeadershipGroup>
             )}
-          </div>
-        ) : (
-          <EmptyGalleryState />
+
+            {/* Group C: Media Appearance */}
+            {mediaEntries.length > 0 && (
+              <LeadershipGroup
+                title="Media Appearance"
+                icon={Tv}
+              >
+                <div className="space-y-4">
+                  {mediaEntries.map((item) => (
+                    <div key={item.id}>
+                      <LeadershipCard item={item} />
+                      <EntryCarousel
+                        photos={photos.filter((p) => p.category === item.galleryCategory)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </LeadershipGroup>
+            )}
+          </>
         )}
       </div>
     </Section>
+  );
+}
+
+function LeadershipGroup({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: typeof Users;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2 mb-3">
+        <Icon className="h-4 w-4" />
+        {title}
+      </h3>
+      {children}
+    </div>
   );
 }
 
@@ -127,20 +159,35 @@ function LeadershipCard({ item }: { item: Leadership }) {
           ))}
         </ul>
       )}
+      {/* Video link for media entries */}
+      {item.videoUrl && (
+        <a
+          href={item.videoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-flex items-center gap-2 text-sm text-primary hover:underline"
+        >
+          <Play className="h-3.5 w-3.5" />
+          Watch video
+          <ExternalLink className="h-3 w-3 opacity-60" />
+        </a>
+      )}
     </div>
   );
 }
 
-function EmptyGalleryState() {
+/**
+ * Per-entry contextual carousel.
+ * Renders nothing on the public site when no photos are uploaded for
+ * this specific entry — the carousel is hidden entirely rather than
+ * showing an empty state. The admin dashboard handles uploads separately.
+ */
+function EntryCarousel({ photos }: { photos: GalleryPhoto[] }) {
+  if (photos.length === 0) return null;
+  const sorted = [...photos].sort((a, b) => a.order - b.order);
   return (
-    <div className="rounded-xl border border-dashed border-border bg-card/50 p-8 text-center">
-      <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent mb-3">
-        <Camera className="h-5 w-5 text-muted-foreground" />
-      </div>
-      <p className="text-sm font-medium text-foreground">No photos uploaded yet</p>
-      <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-        Photos documenting leadership events, bootcamps, competitions, and community work will appear here once uploaded from the admin dashboard.
-      </p>
+    <div className="mt-3">
+      <PhotoCarousel photos={sorted} />
     </div>
   );
 }

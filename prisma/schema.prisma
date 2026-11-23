@@ -125,30 +125,32 @@ model Certification {
 }
 
 // Leadership, Achievements & Community Involvement entries.
-// Replaces the TROSC entry that used to live in Experience, plus
-// competitive programming (ECPC) moved here from the Education "Additional"
-// block so all community/achievement content lives in one place.
+// Organized into three groups: TROSC leadership, achievements/competitions,
+// and media appearances. Each entry can link to its own contextual photo
+// carousel via galleryCategory, and media entries can include a videoUrl.
 model Leadership {
-  id           String  @id @default(cuid())
-  role         String
-  organization String
-  period       String
-  current      Boolean @default(false)
-  category     String  // leadership | achievement | competition | community
-  description  String?
-  bullets      String  // JSON array of strings
-  order        Int     @default(0)
+  id             String  @id @default(cuid())
+  role           String
+  organization   String
+  period         String
+  current        Boolean @default(false)
+  category       String  // leadership | achievement | competition | media
+  description    String?
+  bullets        String  // JSON array of strings
+  videoUrl       String?
+  galleryCategory String? // links this entry to a specific GalleryPhoto category
+  order          Int     @default(0)
 }
 
-// Photos for the interactive gallery in the Leadership section.
-// imageUrl points to an entry in MediaAsset.publicUrl (managed upload).
-// Categories match the suggested set in the master prompt.
+// Photos for the interactive galleries in the Leadership section.
+// Each photo belongs to a specific category that maps to a leadership entry,
+// so photos appear in the right contextual carousel.
 model GalleryPhoto {
   id          String   @id @default(cuid())
   imageUrl    String
   caption     String?
   description String?
-  category    String   // trosc-leadership | bootcamps | hackathons | media | partnerships
+  category    String   // trosc-leadership | creativa-hackathon | genz-bdaya | ecpc | tv-appearance
   order       Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
