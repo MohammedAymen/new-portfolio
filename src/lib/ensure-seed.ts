@@ -31,13 +31,13 @@ export async function ensureSeed() {
 
   await db.profile.upsert({
     where: { id: "profile" },
-    create: { id: "profile", ...seedData.profile },
+    create: { ...seedData.profile },
     update: {},
   });
 
   await db.siteSetting.upsert({
     where: { id: "site" },
-    create: { id: "site", ...seedData.settings },
+    create: { ...seedData.settings },
     update: {},
   });
 

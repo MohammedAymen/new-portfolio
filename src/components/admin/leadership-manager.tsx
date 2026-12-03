@@ -119,7 +119,7 @@ export function LeadershipManager() {
               <Label className="text-xs">Category</Label>
               <Select
                 value={editing.category ?? "leadership"}
-                onValueChange={(v) => setEditing({ ...editing, category: v })}
+                onValueChange={(v) => setEditing({ ...editing, category: v as Leadership["category"] })}
               >
                 <SelectTrigger className="h-9">
                   <SelectValue />

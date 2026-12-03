@@ -10,7 +10,7 @@
  *
  * See README → "Migrating media storage to Supabase" for the swap path.
  */
-
+import { createClient } from "@supabase/supabase-js";
 import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
@@ -64,7 +64,42 @@ class LocalStorageProvider implements StorageProvider {
     }
   }
 }
+const BUCKET = "uploads";
 
+class SupabaseStorageProvider implements StorageProvider {
+  private client = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { persistSession: false } }
+  );
+
+  async upload(file: Buffer, filename: string, mimeType: string): Promise<UploadedFile> {
+    const ext = path.extname(filename) || extensionForMime(mimeType);
+    const id = `${Date.now()}-${randomUUID().slice(0, 8)}`;
+    const safeName = `${slugify(path.basename(filename, ext))}-${id}${ext}`;
+
+    const { error } = await this.client.storage
+      .from(BUCKET)
+      .upload(safeName, file, { contentType: mimeType, upsert: false });
+    if (error) throw new Error(`Supabase upload failed: ${error.message}`);
+
+    const { data } = this.client.storage.from(BUCKET).getPublicUrl(safeName);
+    return {
+      storagePath: data.publicUrl,
+      publicUrl: data.publicUrl,
+      mimeType,
+      size: file.byteLength,
+    };
+  }
+
+  async delete(storagePath: string): Promise<void> {
+    const marker = `/storage/v1/object/public/${BUCKET}/`;
+    const i = storagePath.indexOf(marker);
+    if (i === -1) return; // ملف قديم محلي (/uploads/...) نتجاهله
+    const key = decodeURIComponent(storagePath.slice(i + marker.length).split("?")[0]);
+    await this.client.storage.from(BUCKET).remove([key]);
+  }
+}
 function slugify(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "file";
 }
@@ -86,11 +121,10 @@ function extensionForMime(mime: string): string {
 function selectProvider(): StorageProvider {
   const name = (process.env.STORAGE_PROVIDER ?? "local").toLowerCase();
   if (name === "supabase") {
-    // Reserved for the documented Supabase migration path.
-    // Throw with a helpful message so the misconfiguration is loud, not silent.
-    throw new Error(
-      "Supabase storage provider is not implemented in this build. Set STORAGE_PROVIDER=local or implement SupabaseStorageProvider (see README)."
-    );
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      throw new Error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+    }
+    return new SupabaseStorageProvider();
   }
   return new LocalStorageProvider();
 }

@@ -42,13 +42,13 @@ export async function POST(req: NextRequest) {
 
   await db.profile.upsert({
     where: { id: "profile" },
-    create: { id: "profile", ...seedData.profile },
+    create: { ...seedData.profile },
     update: { ...seedData.profile },
   });
 
   await db.siteSetting.upsert({
     where: { id: "site" },
-    create: { id: "site", ...seedData.settings },
+    create: { ...seedData.settings },
     update: { ...seedData.settings },
   });
 
