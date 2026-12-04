@@ -1,0 +1,18 @@
+-- Additive migration: add tokenVersion column to AdminUser.
+--
+-- Purpose: enable global session invalidation when the admin password is
+-- changed. The column is monotonically incremented on each password change;
+-- the JWT carries the value that was current at login time, and
+-- requireAdmin() compares the two on every protected request. A mismatch
+-- forces a 401, invalidating every existing JWT across browsers, devices,
+-- and serverless instances without rotating NEXTAUTH_SECRET.
+--
+-- This migration is purely additive and non-destructive:
+--   * Adds one NOT NULL column with DEFAULT 0.
+--   * Does not alter, drop, or rename any existing column.
+--   * Does not change any existing index or constraint.
+--   * Existing rows receive the default value 0, which matches the
+--     tokenVersion that pre-existing JWTs are treated as carrying
+--     (a JWT issued before this column existed has no tokenVersion claim
+--     and requireAdmin() treats that absence as 0).
+ALTER TABLE "AdminUser" ADD COLUMN "tokenVersion" INTEGER NOT NULL DEFAULT 0;

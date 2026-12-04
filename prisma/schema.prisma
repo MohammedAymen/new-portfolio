@@ -18,6 +18,13 @@ model AdminUser {
   email        String   @unique
   passwordHash String
   name         String?
+  // Monotonically incremented on each password change. The value at login
+  // time is frozen into the JWT; requireAdmin() compares the JWT value
+  // against this live DB value on every protected request. A mismatch
+  // (i.e. the DB value advanced after the JWT was issued) forces a 401,
+  // globally invalidating every existing session across browsers, devices,
+  // and serverless instances without rotating NEXTAUTH_SECRET.
+  tokenVersion Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
